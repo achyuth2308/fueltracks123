@@ -15,22 +15,22 @@ const AuthController = {
    */
   async login(req, res, next) {
     try {
-      const { email, password } = req.body;
+      const { email, password } = req.body; // 'email' from frontend will contain username or email
 
       if (!email || !password) {
         return res.status(400).json({
           success: false,
-          error: 'Email and password are required.',
+          error: 'Username/Email and password are required.',
           code: 'VALIDATION_ERROR'
         });
       }
 
-      // Find user
+      // Find user by email or username
       const user = await UserModel.findByEmail(email.toLowerCase().trim());
       if (!user) {
         return res.status(401).json({
           success: false,
-          error: 'Invalid email or password.',
+          error: 'Invalid username/email or password.',
           code: 'INVALID_CREDENTIALS'
         });
       }
@@ -59,7 +59,7 @@ const AuthController = {
         } catch (auditErr) { console.error('[AUDIT]', auditErr.message); }
         return res.status(401).json({
           success: false,
-          error: 'Invalid email or password.',
+          error: 'Invalid username/email or password.',
           code: 'INVALID_CREDENTIALS'
         });
       }

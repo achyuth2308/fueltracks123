@@ -193,7 +193,7 @@ const LoginPage = () => {
                     <User size={18} />
                   </div>
                   <input
-                    type="email"
+                    type="text"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
